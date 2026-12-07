@@ -105,7 +105,6 @@ body:
       options:
         - "Windows"
         - "Linux"
-        - "Real Time (RT)"
     validations:
       required: true
 
