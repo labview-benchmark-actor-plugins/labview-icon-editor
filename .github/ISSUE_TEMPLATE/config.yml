@@ -11,11 +11,21 @@ contact_links:
 
 issue_templates:
   - name: 🐞 Bug Report
-    path: bug_report.yaml
+    path: bug_report.yml
     description: "Report a reproducible issue."
     labels: ["bug"]
     
   - name: 🚀 Feature Request
-    path: feature_request.yaml
+    path: feature_request.yml
     description: "Suggest a new feature or enhancement."
     labels: ["enhancement"]
+  
+  - name: 🚀 Manual Test Report
+    path: manual-test-report.yml
+    description: "Self-report a manual test execution."
+    labels: ["manual-test"]
+
+  - name: 🔎 DRS finding
+    path: drs-finding.yml
+    description: "Report a finding from a DIAdem Reviewer Station review of an LBA run."
+    labels: ["drs-finding"]
