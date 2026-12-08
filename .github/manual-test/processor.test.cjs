@@ -151,6 +151,32 @@ test('unknown/missing report fields and malformed dropdowns fail before API acce
   await assert.rejects(p.ingest({ ...args, graphql: () => assert.fail('API called') }), /required field/);
 });
 
+test('real parser: empty final Notes at EOF clears prior project Notes', async t => {
+  for (const newline of ['\n', '\r\n']) {
+    for (const trailing of ['', newline + newline]) {
+      await t.test(`${newline === '\n' ? 'LF' : 'CRLF'}, ${trailing ? 'trailing newlines' : 'heading at EOF'}`, async () => {
+        const args = fixture({ step_results: '', notes_or_screenshots_optional: 'Earlier failure notes' });
+        args.outputs = actualParser(args.event.issue.body);
+        const api = mock(args);
+        await p.ingest({ ...args, graphql: api.graphql });
+        assert.deepEqual(api.state.get(p.FIELDS.Notes[0]), { text: 'Notes:\nEarlier failure notes' });
+        const heading = `### ${p.contract.fields.at(-1).label}`;
+        args.event.action = 'edited';
+        args.event.issue.updated_at = '2026-12-08T12:00:01Z';
+        args.event.issue.body = (args.event.issue.body.slice(0, args.event.issue.body.lastIndexOf(heading)) +
+          heading).replace(/\n/g, newline) + trailing;
+        args.outputs = actualParser(args.event.issue.body);
+        assert.equal(args.outputs.parsed_notes_or_screenshots_optional, undefined);
+        await p.ingest({ ...args, graphql: api.graphql });
+        assert.equal(api.state.has(p.FIELDS.Notes[0]), false);
+        assert.equal(api.writes.filter(w => w.query.includes('mutation ManualTestClear') &&
+          w.vars.fid === p.FIELDS.Notes[0]).length, 1);
+        assert.equal(api.writes.filter(w => w.query.includes('mutation ManualTestAdd')).length, 1);
+      });
+    }
+  }
+});
+
 test('envelope rejects wrong repository/event/label/form and lost or duplicate sections', async () => {
   const edits = [
     a => { a.repository = 'other/copy'; },
@@ -164,6 +190,7 @@ test('envelope rejects wrong repository/event/label/form and lost or duplicate s
     a => { a.event.issue.body += '\n### unknown\nLost failure'; },
     a => { a.event.issue.body += '\n### ' + p.contract.fields[0].label + '\nDuplicate'; },
     a => { a.event.issue.body = a.event.issue.body.replace('### ', '## '); },
+    a => { a.event.issue.body = a.event.issue.body.slice(0, a.event.issue.body.lastIndexOf('### ')); },
     a => { a.event.issue.body += '\ntext ### hidden failure'; },
     a => { a.event.issue.body += '\n::set-output name=parsed_test_result::["Passed"]'; },
     a => { a.event.issue.body += '\n##[add-mask]Failed'; },

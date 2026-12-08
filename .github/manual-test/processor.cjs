@@ -43,7 +43,7 @@ function preflight(event, eventName, repository, formText) {
   const body = issue.body.replace(/\r\n/g, '\n').trim();
   requireThat(!/^\s*::/m.test(body) && !body.includes('##['),
     'workflow-command syntax is not supported in reports; encode it as quoted text before submitting.');
-  const headings = [...body.matchAll(/^### ([^\n]+)\n/gm)];
+  const headings = [...body.matchAll(/^### ([^\n]+)(?:\n|$)/gm)];
   requireThat(headings.length === contract.fields.length && body.startsWith('### ') &&
     (body.match(/###/g) || []).length === headings.length,
   'use the current Manual Test Report form with all sections exactly once; remove embedded ###.');
@@ -64,7 +64,11 @@ function mapReport(event, outputs, sections) {
     contract.fields.some(field => key === `parsed_${field.id}`)), 'unexpected parser field.');
   const values = {};
   for (const field of contract.fields) {
-    const output = outputs[`parsed_${field.id}`];
+    let output = outputs[`parsed_${field.id}`];
+    // The pinned parser omits an optional textarea when its heading has no content.
+    if (output === undefined && field.type === 'textarea' && !field.required && sections[field.id] === '') {
+      output = '';
+    }
     requireThat(typeof output === 'string', `missing parser output parsed_${field.id}; check the pinned parser.`);
     let value = output;
     if (field.type === 'dropdown') {

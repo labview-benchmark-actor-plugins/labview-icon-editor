@@ -34,6 +34,11 @@ code against a live schema read; no fields/options/projects are created.
 The linked repository set must be exactly IE + AF, with a private project.
 TBD means unset: explicitly clear an existing Estimate, never zero or text.
 Empty optional sections clear old Notes, so edits cannot retain stale failures.
+An empty final Notes heading at EOF is valid with LF or CRLF line endings,
+with or without trailing newlines. The pinned parser omits that output; it is
+normalized to empty only for an optional textarea whose exact heading is present
+and whose raw section is empty. Missing/unknown headings or nonempty lost outputs
+still fail before project writes.
 
 The manual form and LBA execution catalogue are distinct. IE has 33 form options.
 AF's restored RT-only procedure 1713135 is valid for manual form reporting;
@@ -114,8 +119,10 @@ while repository containment remains disabled; account for them separately.
    `.github/workflows-disabled/<original-name>.disabled`. They are outside the
    workflow discovery directory **and** have non-YAML extensions. Do not rely on
    dispatch-only triggers or racing `disable` against repository activation.
-4. **Audit every runnable ref before activation.** Verify remote default-branch
-   trees and archive hashes against the reviewed heads. Old `agent/310-forms`
+4. **Audit every runnable ref before activation**, tracked by
+   [LBA #220](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/220).
+   Verify remote default-branch trees and archive hashes against the reviewed
+   heads. Old `agent/310-forms`
    branches exist in both copies, along with IE `agent/310-ie-form-contract-parity`
    and AF `agent/310-af-restore-rt-form`; their inherited workflows are still unsafe.
    A later push to an old branch could run its own workflow.
