@@ -6,16 +6,26 @@ contact_links:
     about: "Let us help you if you hit a roadblock!"
 
   - name: 📖 Read the Docs
-    url: https://github.com/ni/labview-icon-editor#labview-icon-editor
+    url: https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/README.md
     about: "Check the documentation for common questions before opening an issue."
 
 issue_templates:
   - name: 🐞 Bug Report
-    path: bug_report.yaml
+    path: bug_report.yml
     description: "Report a reproducible issue."
     labels: ["bug"]
-    
+
   - name: 🚀 Feature Request
-    path: feature_request.yaml
+    path: feature_request.yml
     description: "Suggest a new feature or enhancement."
     labels: ["enhancement"]
+
+  - name: 🚀 Manual Test Report
+    path: manual-test-report.yml
+    description: "Self-report a manual test execution."
+    labels: ["manual-test"]
+
+  - name: 🔎 DRS finding
+    path: drs-finding.yml
+    description: "Report a finding from a DIAdem Reviewer Station review of an LBA run."
+    labels: ["drs-finding"]

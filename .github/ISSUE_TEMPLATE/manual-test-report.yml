@@ -1,0 +1,197 @@
+name: "Manual Test Report"
+description: "Select a test case, execute it, and report the result."
+title: "[Manual Test] {{ test_id }} by {{ user_name }}"
+labels: ["manual-test"]
+assignees: []
+
+body:
+  #────────────────────────────────────────────────────────────────────
+  #  WHO IS REPORTING
+  #────────────────────────────────────────────────────────────────────
+  - type: input
+    id: user_name
+    attributes:
+      label: "👤 Your GitHub username"
+      description: "Enter your public GitHub login (LBA uses the filing account). Do not enter an operating-system user name."
+      placeholder: "e.g. @octocat"
+    validations:
+      required: true
+
+  #────────────────────────────────────────────────────────────────────
+  #  WHICH TEST DID YOU RUN?
+  #    • Values must match the “Title” column in the reference table
+  #────────────────────────────────────────────────────────────────────
+  - type: dropdown
+    id: test_id
+    attributes:
+      label: "🧪 Select a Test"
+      description: "Choose the test you executed (see reference table below)."
+      options:
+        - "01 Initial Launch Test"
+        - "02 Launch Test"
+        - "03 Templates"
+        - "04 Glyphs"
+        - "05 Icon Text"
+        - "06 Layers"
+        - "07 Tools"
+        - "08 Undo Redo"
+        - "1692474 First launch IE Icon Editor"
+        - "1692476 Platform Independency Test"
+        - "1692477 Launch Test"
+        - "1692478 Launch Stress Test"
+        - "1692479 Population of Glyphs and Templates"
+        - "1692480 Tools test"
+        - "1692481 Drop Glyphs - Glyph in Icon Editor"
+        - "1692483 Template and Glyph Names"
+        - "1692484 UI check"
+        - "1692485 User Layers Persistence Test"
+        - "1692488 CTRL and CTRL-Shift Actions"
+        - "1692489 Localization NI.com 92 Icon Library"
+        - "1692490 List Glyphs and Icon Templates"
+        - "1692491 Merge layers on commit"
+        - "1692492 CAR Open-Classes"
+        - "1692493 Keywords"
+        - "1692494 Import Glyph from File"
+        - "1692495 Icon Layer Settings Persistence -Version Bump"
+        - "1692496 Layers Tab"
+        - "1692497 LabVIEW Icon API"
+        - "1692498 Icon Editor G-Based Sanity Tests"
+        - "1692499 Icon Editor G-Based Part 1"
+        - "1692500 Cross Platform Independency Test"
+        - "1692501 Icon Editor G-Based Part 2"
+        - "1692503 Synchronize with ni-com Icon Library"
+    validations:
+      required: true
+
+  #────────────────────────────────────────────────────────────────────
+  #  ENVIRONMENT DETAILS
+  #────────────────────────────────────────────────────────────────────
+  - type: dropdown
+    id: labview_version_used
+    attributes:
+      label: "🧰 LabVIEW Version Used"
+      description: "Select the version of LabVIEW you used to run this test."
+      options:
+        - "LabVIEW 2026"
+        - "LabVIEW Community Edition Version 2026 Q1 (64-bit) 26.1.1f1"
+        - "LabVIEW 2025 Q3 Beta"
+        - "LabVIEW 2025 Q1"
+        - "LabVIEW 2024 Q3"
+        - "LabVIEW 2024 Q1"
+        - "LabVIEW 2023 Q3"
+        - "LabVIEW 2023 Q1"
+        - "LabVIEW 2022 Q3"
+        - "LabVIEW 2021"
+        - "LabVIEW 2020"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: labview_bitness
+    attributes:
+      label: "💻 LabVIEW Bitness"
+      description: "Choose whether you ran the test in 32‑bit or 64‑bit LabVIEW."
+      options:
+        - "32-bit"
+        - "64-bit"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating_system
+    attributes:
+      label: "🖥️ Operating System"
+      description: "Choose which operating system you used for this test run."
+      options:
+        - "Windows"
+        - "Linux"
+    validations:
+      required: true
+
+  #────────────────────────────────────────────────────────────────────
+  #  REFERENCE – scraped by the workflow for the Estimate field
+  #  • Do NOT change the vertical‑bar alignment; it makes parsing easy
+  #────────────────────────────────────────────────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## 📋 Test Metadata Reference
+
+        Estimates are minutes: the processor converts `20 Min` to the project's NUMBER value `20`. `TBD` stays unset, never zero; no estimate is entered in the report.
+
+        | Title                                                 | Est. Time | Link                                                                                                                                                                                                                                    |
+        |-------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+        | 01 Initial Launch Test                                | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/01%20Initial%20Launch%20Test.md)                                                        |
+        | 02 Launch Test                                        | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/02%20Launch%20Test.md)                                                                  |
+        | 03 Templates                                          | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/03%20Templates.md)                                                                      |
+        | 04 Glyphs                                             | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/04%20Glyphs.md)                                                                         |
+        | 05 Icon Text                                          | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/05%20Icon%20Text.md)                                                                    |
+        | 06 Layers                                             | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/06%20Layers.md)                                                                         |
+        | 07 Tools                                              | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/07%20Tools.md)                                                                          |
+        | 08 Undo Redo                                          | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/08%20Undo%20Redo.md)                                                                    |
+        | 1692474 First launch IE Icon Editor                   | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692474%20First%20launch%20IE%20Icon%20Editor.md)                     |
+        | 1692476 Platform Independency Test                    | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692476%20Platform%20Independency%20Test.md)                          |
+        | 1692477 Launch Test                                   | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692477%20Launch%20Test.md)                                           |
+        | 1692478 Launch Stress Test                            | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692478%20Launch%20Stress%20Test.md)                                  |
+        | 1692479 Population of Glyphs and Templates            | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692479%20Population%20of%20Glyphs%20and%20Templates.md)              |
+        | 1692480 Tools test                                    | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692480%20Tools%20test.md)                                            |
+        | 1692481 Drop Glyphs - Glyph in Icon Editor            | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692481%20Drop%20Glyphs%20-%20Glyph%20in%20Icon%20Editor.md)          |
+        | 1692483 Template and Glyph Names                      | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692483%20Template%20and%20Glyph%20Names.md)                          |
+        | 1692484 UI check                                      | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692484%20UI%20check.md)                                              |
+        | 1692485 User Layers Persistence Test                  | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692485%20User%20Layers%20Persistence%20Test.md)                      |
+        | 1692488 CTRL and CTRL-Shift Actions                   | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692488%20CTRL%20and%20CTRL-Shift%20Actions.md)                       |
+        | 1692489 Localization NI.com 92 Icon Library           | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692489%20Localization%20NI.com%2092%20Icon%20Library.md)             |
+        | 1692490 List Glyphs and Icon Templates                | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692490%20List%20Glyphs%20and%20Icon%20Templates.md)                  |
+        | 1692491 Merge layers on commit                        | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692491%20Merge%20layers%20on%20commit.md)                            |
+        | 1692492 CAR Open-Classes                              | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692492%20CAR%20Open-Classes.md)                                      |
+        | 1692493 Keywords                                      | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692493%20Keywords.md)                                                |
+        | 1692494 Import Glyph from File                        | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692494%20Import%20Glyph%20from%20File.md)                            |
+        | 1692495 Icon Layer Settings Persistence -Version Bump | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692495%20Icon%20Layer%20Settings%20Persistence%20-Version%20Bump.md) |
+        | 1692496 Layers Tab                                    | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692496%20Layers%20Tab.md)                                            |
+        | 1692497 LabVIEW Icon API                              | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692497%20LabVIEW%20Icon%20API.md)                                    |
+        | 1692498 Icon Editor G-Based Sanity Tests              | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692498%20Icon%20Editor%20G-Based%20Sanity%20Tests.md)                |
+        | 1692499 Icon Editor G-Based Part 1                    | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692499%20Icon%20Editor%20G-Based%20Part%201.md)                      |
+        | 1692500 Cross Platform Independency Test              | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692500%20Cross%20Platform%20Independency%20Test.md)                  |
+        | 1692501 Icon Editor G-Based Part 2                    | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692501%20Icon%20Editor%20G-Based%20Part%202.md)                      |
+        | 1692503 Synchronize with ni-com Icon Library          | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/Reference%20Files/1692503%20Synchronize%20with%20ni-com%20Icon%20Library.md)            |
+
+  #────────────────────────────────────────────────────────────────────
+  #  RESULT
+  #────────────────────────────────────────────────────────────────────
+  - type: dropdown
+    id: test_result
+    attributes:
+      label: "✅ Test Result"
+      description: "What was the result after running the test?"
+      options:
+        - "Passed"
+        - "Failed"
+        - "Needs Review"
+    validations:
+      required: true
+
+  #────────────────────────────────────────────────────────────────────
+  #  STEP RESULTS – one row per catalogued step; LBA fills this table
+  #  • Parsed as plain text; never put "###" in it (it ends the section)
+  #────────────────────────────────────────────────────────────────────
+  - type: textarea
+    id: step_results
+    attributes:
+      label: "📊 Step Results"
+      description: "One row per step: step ID, kind (verify or action), result (verify: pass, fail or blocked; action: done or blocked), loop iterations and the failed iteration, and the relative time of the step marker. LBA fills this table; leave it empty when reporting by hand."
+      placeholder: |
+        | Step ID | Kind | Result | Iterations | Failed iteration | Marker (s) |
+        |---------|------|--------|------------|------------------|------------|
+        | <repo>/<procedure id>/<section>/<step> | verify | pass | | | 12.4 |
+        | <repo>/<procedure id>/<section>/<step> | action | done | 5 | | 30.1 |
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes_or_screenshots_optional
+    attributes:
+      label: "📝 Notes or Screenshots (optional)"
+      description: "Add redacted details or linked bugs. Remove local paths and operating-system user names. Screenshots may show only LabVIEW, Icon Editor or Actor Framework windows, never the full desktop. Do not include three # characters in a row."
+      placeholder: "E.g. Unexpected dialog appeared on step 3..."
+    validations:
+      required: false
