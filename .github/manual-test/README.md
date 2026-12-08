@@ -48,8 +48,9 @@ fail explicitly before project access/writes: missing/extra/duplicate headings,
 embedded `###`, unknown options, scalar/multiple dropdowns, parser/body mismatch,
 missing required values, unknown estimates, or changed schema. Use the current
 form and correct the named field before editing/reopening the report.
-Lines beginning with workflow-command syntax `::` are refused before the parser
-logs them; quote/encode such text. Ordinary shell/expression strings remain data.
+Lines beginning with workflow-command syntax `::`, and legacy command marker
+`##[` anywhere, are refused before the parser logs them; quote/encode such text.
+Ordinary shell/expression strings remain data.
 
 **No silent truncation:** combined Notes and Step Results, including headings,
 must fit a conservative **1,000 UTF-16 code-unit bound**. Otherwise ingestion
@@ -152,6 +153,8 @@ $env:PYTHONPATH = "$PWD\.forms-validation\python"
 $env:PARSER_CHECKOUT = "$PWD\.forms-validation\issue-ops-parser"
 python plugins-ie-310-processor\.github\manual-test\contract.py --check
 python plugins-af-310-processor\.github\manual-test\contract.py --check
+python plugins-ie-310-processor\.github\form-contract\test_contract.py --peer plugins-af-310-processor --parser .forms-validation\issue-ops-parser
+python plugins-af-310-processor\.github\form-contract\test_contract.py --peer plugins-ie-310-processor --parser .forms-validation\issue-ops-parser
 node --test plugins-ie-310-processor\.github\manual-test\processor.test.cjs plugins-af-310-processor\.github\manual-test\processor.test.cjs
 .\.processor-validation\actionlint\actionlint.exe plugins-ie-310-processor\.github\workflows\manual-test.yml plugins-af-310-processor\.github\workflows\manual-test.yml
 git -C plugins-ie-310-processor diff --check
@@ -164,6 +167,8 @@ Tests check that checkout/bundle, pass no credentials to it, and delete local
 output files. All project calls are mocked; tests never write to GitHub.
 Actionlint v1.7.7 was downloaded only after the missing-tool failure and verified
 against its release checksum. No new runtime package installation is needed.
-The historical form-only scope test intentionally forbids workflow changes;
-the processor tests replace that scope assertion with a `.github/`-only boundary
-and exact original workflow Git-blob verification, without editing frozen tests.
+The repo-local form contract suites also run in full. Their scope guard adds only
+the five named processor files, the approved workflow, archive README and exact
+byte-preserved archives/removals of inherited workflows. It still rejects any
+frozen LabVIEW source/procedure change and retains all original procedure blob
+and inventory assertions. No LabVIEW test is relaxed or skipped.

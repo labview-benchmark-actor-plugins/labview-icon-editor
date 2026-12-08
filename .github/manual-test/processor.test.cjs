@@ -166,6 +166,8 @@ test('envelope rejects wrong repository/event/label/form and lost or duplicate s
     a => { a.event.issue.body = a.event.issue.body.replace('### ', '## '); },
     a => { a.event.issue.body += '\ntext ### hidden failure'; },
     a => { a.event.issue.body += '\n::set-output name=parsed_test_result::["Passed"]'; },
+    a => { a.event.issue.body += '\n##[add-mask]Failed'; },
+    a => { a.event.issue.body += '\nprefix ##[warning]spoofed annotation'; },
     a => { a.outputs.parsed_notes_or_screenshots_optional = 'lost content'; },
   ];
   for (const edit of edits) {
