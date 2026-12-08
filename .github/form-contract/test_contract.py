@@ -147,7 +147,21 @@ class FormContract(unittest.TestCase):
             self.assertEqual([(title, estimate) for title, estimate, _ in entries],
                              [(title, estimate) for title, estimate, _ in baseline])
         changed = git(ROOT, "diff", "--name-only", self.pin).decode().splitlines()
-        self.assertTrue(all(path.startswith((".github/ISSUE_TEMPLATE/", ".github/form-contract/")) for path in changed), changed)
+        processor_paths = {
+            f".github/manual-test/{name}" for name in
+            ("README.md", "contract.json", "contract.py", "processor.cjs", "processor.test.cjs")
+        } | {".github/workflows/manual-test.yml", ".github/workflows-disabled/README.md"}
+        originals = git(ROOT, "ls-tree", "-r", "--name-only", self.pin, "--", ".github/workflows").decode().splitlines()
+        for original in originals:
+            archived = f".github/workflows-disabled/{Path(original).name}.disabled"
+            if (ROOT / archived).is_file():
+                self.assertEqual(git(ROOT, "hash-object", "--path", archived, archived).strip(),
+                                 git(ROOT, "rev-parse", f"{self.pin}:{original}").strip())
+                processor_paths.add(archived)
+                if not (ROOT / original).exists():
+                    processor_paths.add(original)
+        self.assertTrue(all(path.startswith((".github/ISSUE_TEMPLATE/", ".github/form-contract/"))
+                            or path in processor_paths for path in changed), changed)
 
     def test_real_v5_manual_report_outputs(self):
         body = (ROOT / CONTRACT / "synthetic-report.md").read_text(encoding="utf-8").strip()

@@ -1,0 +1,150 @@
+{
+  "repository": "labview-icon-editor",
+  "formSha256": "2e4cfaa444df373841f86c201f95ff7da832e1a48132dbf6e004f7381ee6bc1b",
+  "fields": [
+    {
+      "id": "user_name",
+      "type": "input",
+      "label": "👤 Your GitHub username",
+      "required": true
+    },
+    {
+      "id": "test_id",
+      "type": "dropdown",
+      "label": "🧪 Select a Test",
+      "required": true,
+      "options": [
+        "01 Initial Launch Test",
+        "02 Launch Test",
+        "03 Templates",
+        "04 Glyphs",
+        "05 Icon Text",
+        "06 Layers",
+        "07 Tools",
+        "08 Undo Redo",
+        "1692474 First launch IE Icon Editor",
+        "1692476 Platform Independency Test",
+        "1692477 Launch Test",
+        "1692478 Launch Stress Test",
+        "1692479 Population of Glyphs and Templates",
+        "1692480 Tools test",
+        "1692481 Drop Glyphs - Glyph in Icon Editor",
+        "1692483 Template and Glyph Names",
+        "1692484 UI check",
+        "1692485 User Layers Persistence Test",
+        "1692488 CTRL and CTRL-Shift Actions",
+        "1692489 Localization NI.com 92 Icon Library",
+        "1692490 List Glyphs and Icon Templates",
+        "1692491 Merge layers on commit",
+        "1692492 CAR Open-Classes",
+        "1692493 Keywords",
+        "1692494 Import Glyph from File",
+        "1692495 Icon Layer Settings Persistence -Version Bump",
+        "1692496 Layers Tab",
+        "1692497 LabVIEW Icon API",
+        "1692498 Icon Editor G-Based Sanity Tests",
+        "1692499 Icon Editor G-Based Part 1",
+        "1692500 Cross Platform Independency Test",
+        "1692501 Icon Editor G-Based Part 2",
+        "1692503 Synchronize with ni-com Icon Library"
+      ]
+    },
+    {
+      "id": "labview_version_used",
+      "type": "dropdown",
+      "label": "🧰 LabVIEW Version Used",
+      "required": true,
+      "options": [
+        "LabVIEW 2026",
+        "LabVIEW Community Edition Version 2026 Q1 (64-bit) 26.1.1f1",
+        "LabVIEW 2025 Q3 Beta",
+        "LabVIEW 2025 Q1",
+        "LabVIEW 2024 Q3",
+        "LabVIEW 2024 Q1",
+        "LabVIEW 2023 Q3",
+        "LabVIEW 2023 Q1",
+        "LabVIEW 2022 Q3",
+        "LabVIEW 2021",
+        "LabVIEW 2020"
+      ]
+    },
+    {
+      "id": "labview_bitness",
+      "type": "dropdown",
+      "label": "💻 LabVIEW Bitness",
+      "required": true,
+      "options": [
+        "32-bit",
+        "64-bit"
+      ]
+    },
+    {
+      "id": "operating_system",
+      "type": "dropdown",
+      "label": "🖥️ Operating System",
+      "required": true,
+      "options": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    {
+      "id": "test_result",
+      "type": "dropdown",
+      "label": "✅ Test Result",
+      "required": true,
+      "options": [
+        "Passed",
+        "Failed",
+        "Needs Review"
+      ]
+    },
+    {
+      "id": "step_results",
+      "type": "textarea",
+      "label": "📊 Step Results",
+      "required": false
+    },
+    {
+      "id": "notes_or_screenshots_optional",
+      "type": "textarea",
+      "label": "📝 Notes or Screenshots (optional)",
+      "required": false
+    }
+  ],
+  "estimates": {
+    "01 Initial Launch Test": null,
+    "02 Launch Test": null,
+    "03 Templates": null,
+    "04 Glyphs": null,
+    "05 Icon Text": null,
+    "06 Layers": null,
+    "07 Tools": null,
+    "08 Undo Redo": null,
+    "1692474 First launch IE Icon Editor": null,
+    "1692476 Platform Independency Test": null,
+    "1692477 Launch Test": null,
+    "1692478 Launch Stress Test": null,
+    "1692479 Population of Glyphs and Templates": null,
+    "1692480 Tools test": null,
+    "1692481 Drop Glyphs - Glyph in Icon Editor": null,
+    "1692483 Template and Glyph Names": null,
+    "1692484 UI check": null,
+    "1692485 User Layers Persistence Test": null,
+    "1692488 CTRL and CTRL-Shift Actions": null,
+    "1692489 Localization NI.com 92 Icon Library": null,
+    "1692490 List Glyphs and Icon Templates": null,
+    "1692491 Merge layers on commit": null,
+    "1692492 CAR Open-Classes": null,
+    "1692493 Keywords": null,
+    "1692494 Import Glyph from File": null,
+    "1692495 Icon Layer Settings Persistence -Version Bump": null,
+    "1692496 Layers Tab": null,
+    "1692497 LabVIEW Icon API": null,
+    "1692498 Icon Editor G-Based Sanity Tests": null,
+    "1692499 Icon Editor G-Based Part 1": null,
+    "1692500 Cross Platform Independency Test": null,
+    "1692501 Icon Editor G-Based Part 2": null,
+    "1692503 Synchronize with ni-com Icon Library": null
+  }
+}
