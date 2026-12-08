@@ -6,14 +6,18 @@ This packet does not implement either repository's processor issue #2.
 
 ## Frozen scope
 
-| Plugins copy | Source pin | Form procedures |
-|---|---|---|
-| labview-icon-editor | `63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce` | 8 prose + 25 reference = 33 |
-| actor-framework | `0ba286364d9e4544d90c7ba0c134d0626fe90e1e` | 8, excluding RT-only `1713135` |
+| Plugins copy | Source pin | Form procedures | LBA catalogue procedures |
+|---|---|---|---|
+| labview-icon-editor | `63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce` | 8 prose + 25 reference = 33 | 33 |
+| actor-framework | `0ba286364d9e4544d90c7ba0c134d0626fe90e1e` | 9, including RT-only `1713135` | 8, excluding `1713135` |
 
-The current operator packet supersedes the earlier AF issue text retaining RT:
-both forms now offer only Windows and Linux; AF's RT procedure remains untouched
-in the frozen source, but is not offered by this LBA-scoped form.
+AF #1 explicitly requires retaining the RT-only procedure in the form, even
+though LBA's catalogue excludes it. The operator's 8 December clarification is
+**restore-form-only**: restore the ninth choice and its pinned reference/30-minute
+estimate. The earlier claim that an operator packet superseded RT retention was
+an incorrect interpretation, not a prior operator approval. The source procedure
+remains untouched. Windows/Linux choices and every other shared field/option
+remain unchanged; this does not add RT to LBA's catalogue or guided runner.
 IE titles are filename stems. AF titles/estimates retain the pinned reference
 table mapping (procedure identity is the filename, e.g. `1713129`; form option
 is `Actor Creation`). Only test options and reference tables differ between the
@@ -51,7 +55,7 @@ Username uses `parsed_user_name` (public filing GitHub login; never OS username)
 **Approved correction:** Estimate is NUMBER, not the earlier packet's TEXT.
 Strip Markdown emphasis, then `20 Min` becomes numeric `20`. `TBD` means
 **omit the Estimate update**, never text and never zero. All 33 IE rows remain
-TBD until measured under IE #4; AF's eight existing estimates are unchanged.
+TBD until measured under IE #4; AF's nine estimates match the original pinned form.
 Unknown/missing titles or malformed estimates must fail closed, not invent data
 or create replacement project fields. The test helper is an assertion oracle,
 not a processor implementation.
@@ -107,9 +111,15 @@ git -C plugins-ie-310-forms diff --check
 git -C plugins-af-310-forms diff --check
 ```
 
-Four test groups per copy; the harness checks the parser checkout SHA and bundle,
+Run each copy's own harness against its peer: four groups for IE and five for AF,
+including AF's hand-filed RT parser regression. Both identify the copy by its
+pinned reference links, not by form cardinality; no cross-repository runner
+override is needed. The previously failing IE paired-config check remains active.
+The harness checks the parser checkout SHA and bundle,
 passes no credentials to it, and removes its local output file in `finally`.
 No network operation occurs during the tests.
 GitHub CI and native testing are **not run**, intentionally, under containment.
 Processor credentials, activation, real report ingestion, default-branch chooser
 acceptance and independent PR review remain separate work.
+The previous exact-head no-CI exception does not cover these follow-up heads;
+CI remains NOT RUN, not green, pending the release lead's explicit decision.
