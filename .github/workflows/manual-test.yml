@@ -1,0 +1,57 @@
+name: Manual Test Processor
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-test-${{ github.repository }}-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  process:
+    if: >-
+      github.repository == 'labview-benchmark-actor-plugins/labview-icon-editor' &&
+      github.event_name == 'issues' &&
+      contains(github.event.issue.labels.*.name, 'manual-test') &&
+      startsWith(github.event.issue.title, '[Manual Test]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted workflow revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate report envelope before parsing
+        run: node .github/manual-test/processor.cjs
+      - name: Parse current form
+        id: parse
+        uses: issue-ops/parser@cb7e2e4e5da701aad0e23e718bc4c91d442ca8ba # v5.0.0
+        with:
+          body: ${{ github.event.issue.body }}
+          issue-form-template: manual-test-report.yml
+          workspace: ${{ github.workspace }}
+      - name: Validate and update the one approved project
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea9 # v7.0.1
+        env:
+          PARSER_OUTPUTS: ${{ toJSON(steps.parse.outputs) }}
+        with:
+          github-token: ${{ secrets.PROJECTS_PAT }}
+          retries: 0
+          script: |
+            const processor = require('./.github/manual-test/processor.cjs');
+            try {
+              await processor.ingest({
+                ...processor.inputs(),
+                outputs: JSON.parse(process.env.PARSER_OUTPUTS),
+                graphql: (query, variables) => github.graphql(query, variables),
+              });
+              core.info('Manual Test project fields updated; runtime/native acceptance is a separate gate.');
+            } catch (error) {
+              // Do not echo API bodies, credentials, or issue-controlled values.
+              core.setFailed(error.message.startsWith('Manual Test HOLD:') ? error.message :
+                'Manual Test HOLD: project API failed. Verify PROJECTS_PAT organization Projects read/write and selected-copy Issues read; inspect project for partial updates, then rerun the latest event. No automatic write retry.');
+            }
