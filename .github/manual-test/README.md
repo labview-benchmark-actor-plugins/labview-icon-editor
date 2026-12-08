@@ -41,6 +41,14 @@ the LBA execution catalogue still excludes RT and remains eight. The processor
 accepts all current form options and derives their estimates, not a hardcoded
 eight-procedure list. Form changes land through the separate forms PR.
 
+The approved forms-only K48 integration is now included without rewriting
+processor history: IE main `0d9cd753574c07cf0d1e6c95df81ec7bb89e0747` (PR #7)
+and AF main `2d04e0a9037dd35f022ed1a833c28b13ffa3e5ab` (PR #5).
+AF's restored `REQUIRES RT - Testing on RT Targets` maps to numeric **30** minutes.
+K48 does not approve processor CI waiver, merge, activation, ref retirement or
+project writes. Every form choice is exercised through the real pinned parser
+and mocked writer, including the RT option; neither RT nor LabVIEW is executed.
+
 Only exact-repository issue events `opened`, `edited`, `reopened` with the
 `manual-test` label and `[Manual Test]` title reach the job. Planning issues skip.
 Preflight and the writer independently check the envelope. Malformed reports
@@ -88,9 +96,9 @@ workflow and one successful *review* run per copy (IE run `48067633941`, AF
 workflow/processor run was observed. Review requests may add dynamic review runs
 while repository containment remains disabled; account for them separately.
 
-1. **Review under containment.** Finish AF's separate RT form correction on main,
-   integrate it, regenerate the contract, rerun local tests, and record exact
-   processor heads. Obtain independent and Copilot reviews of those exact heads.
+1. **Review under containment.** The paired forms corrections above are integrated;
+   regenerate the contract, rerun local tests, and record exact processor heads.
+   Obtain independent and Copilot reviews of those exact heads.
    The release lead must obtain a narrowly scoped decision on how to satisfy
    required CI while contained: either an explicit exception for these exact
    reviewed heads/local evidence or a separately approved containment-preserving
@@ -108,17 +116,20 @@ while repository containment remains disabled; account for them separately.
    dispatch-only triggers or racing `disable` against repository activation.
 4. **Audit every runnable ref before activation.** Verify remote default-branch
    trees and archive hashes against the reviewed heads. Old `agent/310-forms`
-   branches existed in both copies during preparation; their inherited workflows
-   are still unsafe. A later push to an old branch could run its own workflow.
+   branches exist in both copies, along with IE `agent/310-ie-form-contract-parity`
+   and AF `agent/310-af-restore-rt-form`; their inherited workflows are still unsafe.
+   A later push to an old branch could run its own workflow.
    Activation stays HOLD until an operator separately authorizes retiring those
    remote branches (and any other unsafe refs) or lands equivalent inerting on
    every retained runnable branch. Do not edit the agents' dirty local worktrees,
    rewrite frozen tags, or assume default-branch cleanup protects other refs.
    Inventory tags too; never create/push an unsafe historical ref after activation.
    Confirm every registered non-approved workflow is disabled (disable by ID if
-   registered), including handling dynamic reviewer workflows as an explicit
-   operator decision if the final only-one-active policy includes those service
-   workflows. No setting changes are made by this packet.
+   registered), including dynamic reviewer workflows (IE `445531745`, AF
+   `445531751` at the preparation read). If a service workflow cannot be disabled
+   through a supported API, activation remains HOLD for operator resolution; do
+   not presume an exception to the only-one-active policy. No setting changes
+   are made by this packet.
 5. **Separate explicit activation approval is required.** Only after both copies'
    preceding gates pass may repository Actions be enabled and the single approved
    processor be registered/enabled. Verify IDs/paths/active states and zero new

@@ -262,6 +262,7 @@ test('API failure is bounded, no write retries; partial update stays Needs Revie
 test('every form procedure maps its exact estimate, independent of LBA catalogue size', async () => {
   for (const [title, estimate] of Object.entries(p.contract.estimates)) {
     const args = fixture({ test_id: title }), api = mock(args);
+    args.outputs = actualParser(args.event.issue.body);
     await p.ingest({ ...args, graphql: api.graphql });
     assert.deepEqual(api.state.get(p.FIELDS.Estimate[0]), estimate === null ? undefined : { number: estimate });
   }
