@@ -61,9 +61,10 @@ fail explicitly before project access/writes: missing/extra/duplicate headings,
 embedded `###`, unknown options, scalar/multiple dropdowns, parser/body mismatch,
 missing required values, unknown estimates, or changed schema. Use the current
 form and correct the named field before editing/reopening the report.
-Lines beginning with workflow-command syntax `::`, and legacy command marker
-`##[` anywhere, are refused before the parser logs them; quote/encode such text.
-Ordinary shell/expression strings remain data.
+Lines beginning with workflow-command syntax `::` after runner-compatible
+whitespace (including .NET's U+0085), and legacy command marker `##[` anywhere,
+are refused before the parser logs them; quote/encode such text. Legitimate
+whitespace and ordinary shell/expression strings remain data.
 
 **No silent truncation:** combined Notes and Step Results, including headings,
 must fit a conservative **1,000 UTF-16 code-unit bound**. Otherwise ingestion
@@ -94,6 +95,10 @@ Inspect partial state and rerun the latest valid event; never retry blindly.
 **Current state: repository Actions DISABLED on both copies. Hosted CI NOT RUN.**
 The forms-only CI exception does **not** authorize these processor PRs, their
 merge, CI waiver, activation or credential changes.
+Review warnings about unverified hosted CI, live PAT access and all-ref activation
+audits remain separate merge/activation approval boundaries. A clean code review
+or synthetic test pass does not waive them. This PR performs no activation or
+live project writes.
 
 Initial read on 2026-12-08 found one registered `dynamic/agents/copilot-pull-request-reviewer`
 workflow and one successful *review* run per copy (IE run `48067633941`, AF

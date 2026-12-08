@@ -41,7 +41,8 @@ function preflight(event, eventName, repository, formText) {
   requireThat(typeof issue.body === 'string' && issue.body.length <= 60000,
     'missing/oversized report body (maximum 60000 UTF-16 code units).');
   const body = issue.body.replace(/\r\n/g, '\n').trim();
-  requireThat(!/^\s*::/m.test(body) && !body.includes('##['),
+  // The runner's .NET TrimStart also removes U+0085, unlike JavaScript \s.
+  requireThat(!/^[\s\u0085]*::/m.test(body) && !body.includes('##['),
     'workflow-command syntax is not supported in reports; encode it as quoted text before submitting.');
   const headings = [...body.matchAll(/^### ([^\n]+)(?:\n|$)/gm)];
   requireThat(headings.length === contract.fields.length && body.startsWith('### ') &&

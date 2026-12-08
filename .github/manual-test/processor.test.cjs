@@ -226,6 +226,30 @@ test('all seven field IDs/types and exact result options validated before any mu
   }
 });
 
+test('runner whitespace: U+0085 command prefixes are refused before parser logging', async t => {
+  for (const command of ['::add-mask::Failed', '::warning::spoofed annotation',
+    '##[add-mask]Failed', '##[warning]spoofed annotation']) {
+    await t.test(command, () => {
+      const args = fixture({ notes_or_screenshots_optional: `Evidence\n \t\u0085${command}\nMore evidence` });
+      let parserStarted = false;
+      assert.throws(() => {
+        p.preflight(args.event, args.eventName, args.repository, args.formText);
+        parserStarted = true;
+        actualParser(args.event.issue.body);
+      }, /workflow-command syntax/);
+      assert.equal(parserStarted, false, 'Preflight must stop the report before the parser can log it');
+    });
+  }
+  await t.test('legitimate whitespace remains report data', async () => {
+    const notes = 'Evidence\n \t\u0085Indented failure details\n\tMore evidence';
+    const args = fixture({ notes_or_screenshots_optional: notes }), api = mock(args);
+    p.preflight(args.event, args.eventName, args.repository, args.formText);
+    args.outputs = actualParser(args.event.issue.body);
+    await p.ingest({ ...args, graphql: api.graphql });
+    assert.ok(api.state.get(p.FIELDS.Notes[0]).text.endsWith(notes));
+  });
+});
+
 test('repeat edits reuse item across membership pages; clear removed Notes and TBD estimates', async () => {
   const args = fixture(), api = mock(args, { secondPage: true });
   await p.ingest({ ...args, graphql: api.graphql });
