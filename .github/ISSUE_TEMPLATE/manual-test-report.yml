@@ -12,7 +12,7 @@ body:
     id: user_name
     attributes:
       label: "👤 Your GitHub username"
-      description: "Enter your GitHub username."
+      description: "Enter your public GitHub login (LBA uses the filing account). Do not enter an operating-system user name."
       placeholder: "e.g. @octocat"
     validations:
       required: true
@@ -117,6 +117,8 @@ body:
       value: |
         ## 📋 Test Metadata Reference
 
+        Estimates are minutes: the processor converts `20 Min` to the project's NUMBER value `20`. `TBD` stays unset, never zero; no estimate is entered in the report.
+
         | Title                                                 | Est. Time | Link                                                                                                                                                                                                                                    |
         |-------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
         | 01 Initial Launch Test                                | *TBD*     | [View](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/blob/63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce/Test/Manual%20Tests/01%20Initial%20Launch%20Test.md)                                                        |
@@ -189,7 +191,7 @@ body:
     id: notes_or_screenshots_optional
     attributes:
       label: "📝 Notes or Screenshots (optional)"
-      description: "Add details, bugs, or screenshots here if needed. (You can paste images directly into the issue.)"
+      description: "Add redacted details or linked bugs. Remove local paths and operating-system user names. Screenshots may show only LabVIEW, Icon Editor or Actor Framework windows, never the full desktop. Do not include three # characters in a row."
       placeholder: "E.g. Unexpected dialog appeared on step 3..."
     validations:
       required: false

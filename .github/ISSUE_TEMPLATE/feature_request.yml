@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **IMPORTANT:** Start the discussion on our Discord channel [#icon-editor-dev](https://discord.gg/q4d3ggrFVA) or create a [GitHub Discussion]https://github.com/ni/labview-icon-editor/discussions/new/choose **only** if you are requesting changes to the shipping version of the Icon Editor.
+        **IMPORTANT:** Start the discussion on our Discord channel [#icon-editor-dev](https://discord.gg/q4d3ggrFVA) or describe your request in [this plugins copy](https://github.com/labview-benchmark-actor-plugins/labview-icon-editor/issues) **only** if you are requesting changes to the shipping version of the Icon Editor.
 
   - type: textarea
     attributes:
